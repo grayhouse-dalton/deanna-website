@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Travel Minimalism — Notes from the road</title>
+  <meta name="description" content="A small archive of trips taken slowly. One place per week, one essay per place." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;400;500;600&family=Mulish:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ============================================================
+       TRAVEL MINIMALISM — design tokens (from design.md)
+       ============================================================ */
+    :root {
+      /* Palette */
+      --paper:        #FAF7F2;
+      --paper-2:      #F2EDE4;
+      --mist:         #E8E2D5;
+      --stone-3:      #B8B0A1;
+      --stone-2:      #8C8579;
+      --stone-1:      #5C5750;
+      --ink:          #1C1B19;
+      --lagoon:       #2E6E6B;
+      --lagoon-soft:  #C7DCD9;
+      --lagoon-dark:  #1F5350;
+      --moss:         #4F7A66;
+      --ochre:        #A88A3D;
+      --tide:         #2D5A6E;
+
+      /* Typography */
+      --font-display: 'Outfit', system-ui, -apple-system, sans-serif;
+      --font-body:    'Mulish', system-ui, -apple-system, sans-serif;
+      --font-mono:    'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+      /* Containers */
+      --container-narrow: 640px;
+      --container:        960px;
+      --container-wide:   1240px;
+
+      /* Motion */
+      --ease: cubic-bezier(0.2, 0.6, 0.2, 1);
+    }
+
+    /* ============================================================
+       Reset & base
+       ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 17px;
+      line-height: 1.65;
+      font-weight: 400;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+    }
+    img { display: block; max-width: 100%; height: auto; }
+    button { font: inherit; }
+    [hidden] { display: none !important; }
+
+    /* Links */
+    a {
+      color: var(--lagoon);
+      text-decoration: underline;
+      text-decoration-thickness: 0.5px;
+      text-underline-offset: 3px;
+      transition: color 200ms var(--ease), opacity 80ms var(--ease);
+    }
+    a:hover { color: var(--lagoon-dark); }
+    a:active { opacity: 0.85; }
+
+    /* Focus — keyboard only */
+    :focus-visible {
+      outline: 2px solid var(--lagoon);
+      outline-offset: 3px;
+    }
+    :focus:not(:focus-visible) { outline: none; }
+
+    /* ============================================================
+       Typography helpers
+       ============================================================ */
+    .w-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--stone-1);
+    }
+    .w-mono {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      color: var(--stone-2);
+    }
+    .w-h1 {
+      font-family: var(--font-display);
+      font-weight: 200;
+      font-size: clamp(40px, 6vw, 72px);
+      letter-spacing: -0.025em;
+      line-height: 1.05;
+      margin: 0;
+    }
+    .w-h2 {
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: clamp(28px, 4vw, 36px);
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      margin: 0;
+    }
+
+    /* ============================================================
+       Site header — sticky on archive, scrolls away on article
+       ============================================================ */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      height: 56px;
+      background: rgba(250, 247, 242, 0.78);
+      backdrop-filter: blur(12px) saturate(140%);
+      -webkit-backdrop-filter: blur(12px) saturate(140%);
+      border-bottom: 0.5px solid var(--mist);
+    }
+    body.is-article .site-header {
+      position: static;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      background: var(--paper);
+    }
+    .site-header__inner {
+      max-width: var(--container-wide);
+      height: 100%;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .wordmark {
+      font-family: var(--font-display);
+      letter-spacing: -0.025em;
+      line-height: 1;
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 20px;
+    }
+    .wordmark__one { font-weight: 200; }
+    .wordmark__two { font-weight: 400; }
+
+    .site-nav {
+      display: flex;
+      gap: 28px;
+      align-items: center;
+    }
+    .site-nav a {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--stone-1);
+      text-decoration: none;
+    }
+    .site-nav a:hover { color: var(--ink); }
+
+    /* ============================================================
+       Hero — featured story
+       ============================================================ */
+    .hero {
+      position: relative;
+      width: 100%;
+      height: clamp(560px, 78vh, 820px);
+      overflow: hidden;
+      background: var(--ink);
+    }
+    .hero__img {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      filter: saturate(0.92) contrast(0.98);
+    }
+    .hero__protect {
+      position: absolute; inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(28,27,25,0.00) 0%,
+        rgba(28,27,25,0.00) 35%,
+        rgba(28,27,25,0.40) 70%,
+        rgba(28,27,25,0.70) 100%
+      );
+    }
+    .hero__inner {
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      max-width: var(--container-wide);
+      margin: 0 auto;
+      padding: 48px 24px 64px;
+      color: var(--paper);
+    }
+    .hero__eyebrow {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(250, 247, 242, 0.85);
+      margin-bottom: 24px;
+    }
+    .hero__title {
+      font-family: var(--font-display);
+      font-weight: 200;
+      font-size: clamp(48px, 8vw, 112px);
+      letter-spacing: -0.025em;
+      line-height: 1;
+      max-width: 18ch;
+      margin: 0 0 24px;
+    }
+    .hero__dek {
+      font-family: var(--font-body);
+      font-size: 19px;
+      line-height: 1.55;
+      color: rgba(250, 247, 242, 0.88);
+      max-width: 56ch;
+      margin: 0 0 32px;
+    }
+    .hero__cta {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--paper);
+      text-decoration: none;
+      border-bottom: 0.5px solid var(--paper);
+      padding-bottom: 4px;
+      transition: opacity 120ms var(--ease);
+    }
+    .hero__cta:hover { opacity: 0.85; color: var(--paper); }
+    .hero__cta:active { opacity: 0.85; }
+
+    /* ============================================================
+       Intro / lede after hero
+       ============================================================ */
+    .intro {
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 96px 24px 0;
+    }
+    .intro__eyebrow { margin-bottom: 24px; }
+    .intro__copy {
+      max-width: var(--container-narrow);
+      font-size: 22px;
+      line-height: 1.5;
+      color: var(--stone-1);
+      margin: 0;
+    }
+
+    /* ============================================================
+       Section rule
+       ============================================================ */
+    .rule {
+      max-width: var(--container-wide);
+      margin: 96px auto;
+      border: 0;
+      border-top: 0.5px solid var(--mist);
+    }
+
+    /* ============================================================
+       Archive grid
+       ============================================================ */
+    .archive {
+      max-width: var(--container-wide);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    .archive__head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 48px;
+    }
+    .archive__count {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--stone-2);
+    }
+    .archive__grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 64px 32px;
+    }
+
+    /* ============================================================
+       Story card — float on paper, no border, no shadow, no bg
+       ============================================================ */
+    .card {
+      grid-column: span 6;
+      cursor: pointer;
+      background: none;
+      border: 0;
+      padding: 0;
+      text-align: left;
+      color: inherit;
+      display: block;
+      width: 100%;
+      transition: opacity 80ms var(--ease);
+    }
+    .card--wide   { grid-column: span 8; }
+    .card--narrow { grid-column: span 4; }
+
+    .card__media {
+      width: 100%;
+      aspect-ratio: 3 / 2;
+      overflow: hidden;
+      background: var(--paper-2);
+      margin-bottom: 16px;
+    }
+    .card__media img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      filter: saturate(0.92) contrast(0.98);
+    }
+    .card__eyebrow {
+      margin-bottom: 8px;
+      color: var(--stone-1);
+    }
+    .card__headline {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 24px;
+      letter-spacing: -0.015em;
+      line-height: 1.2;
+      margin: 0 0 8px;
+      color: var(--ink);
+      transition: color 200ms var(--ease);
+    }
+    .card__headline .arrow {
+      display: inline-block;
+      opacity: 0;
+      margin-left: 4px;
+      transform: translateX(-4px);
+      transition: opacity 200ms var(--ease), transform 200ms var(--ease);
+      color: var(--lagoon);
+    }
+    .card:hover .card__headline { color: var(--lagoon); }
+    .card:hover .card__headline .arrow {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    .card:active { opacity: 0.85; }
+
+    .card__dek {
+      font-size: 16px;
+      line-height: 1.55;
+      color: var(--stone-2);
+      margin: 0;
+      max-width: 52ch;
+    }
+    .card__tags {
+      margin-top: 16px;
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .tag {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--stone-1);
+      border: 0.5px solid var(--mist);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    /* Larger headline on the wide card */
+    .card--wide .card__headline { font-size: 32px; font-weight: 400; }
+
+    /* ============================================================
+       About section
+       ============================================================ */
+    .about {
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    .about__grid {
+      display: grid;
+      grid-template-columns: 4fr 8fr;
+      gap: 48px;
+    }
+    .about__copy {
+      max-width: var(--container-narrow);
+      font-size: 19px;
+      line-height: 1.6;
+      color: var(--stone-1);
+    }
+    .about__copy p { margin: 0 0 20px; }
+    .about__copy p:last-child { margin-bottom: 0; }
+
+    /* ============================================================
+       Footer
+       ============================================================ */
+    .site-footer {
+      max-width: var(--container-wide);
+      margin: 160px auto 0;
+      padding: 48px 24px 64px;
+      border-top: 0.5px solid var(--mist);
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+    .footer__col h4 {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--stone-2);
+      margin: 0 0 16px;
+    }
+    .footer__col ul { list-style: none; padding: 0; margin: 0; }
+    .footer__col li { margin: 0 0 8px; }
+    .footer__col a {
+      color: var(--stone-1);
+      text-decoration: none;
+      font-size: 14px;
+    }
+    .footer__col a:hover { color: var(--lagoon); }
+    .footer__brand-line {
+      font-family: var(--font-body);
+      font-size: 14px;
+      color: var(--stone-2);
+      margin: 16px 0 0;
+      max-width: 30ch;
+    }
+    .footer__colophon {
+      grid-column: 1 / -1;
+      padding-top: 32px;
+      margin-top: 16px;
+      border-top: 0.5px solid var(--mist);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      color: var(--stone-2);
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    /* ============================================================
+       Article view
+       ============================================================ */
+    .article__hero {
+      position: relative;
+      width: 100%;
+      height: clamp(520px, 72vh, 760px);
+      overflow: hidden;
+      background: var(--ink);
+    }
+    .article__hero img {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      filter: saturate(0.92) contrast(0.98);
+    }
+    .article__hero-protect {
+      position: absolute; inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(28,27,25,0.10) 0%,
+        rgba(28,27,25,0.10) 40%,
+        rgba(28,27,25,0.45) 75%,
+        rgba(28,27,25,0.70) 100%
+      );
+    }
+    .article__hero-inner {
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      max-width: var(--container-wide);
+      margin: 0 auto;
+      padding: 48px 24px 64px;
+      color: var(--paper);
+    }
+    .article__hero-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(250, 247, 242, 0.85);
+      margin-bottom: 24px;
+    }
+    .article__hero-title {
+      font-family: var(--font-display);
+      font-weight: 200;
+      font-size: clamp(40px, 7vw, 96px);
+      letter-spacing: -0.025em;
+      line-height: 1;
+      max-width: 18ch;
+      margin: 0;
+    }
+
+    .article__meta {
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 32px 24px;
+      border-bottom: 0.5px solid var(--mist);
+      display: flex;
+      gap: 32px;
+      flex-wrap: wrap;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--stone-1);
+    }
+
+    .article__body {
+      padding: 64px 0 96px;
+    }
+    .prose-block {
+      max-width: var(--container-narrow);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    .prose-block p {
+      margin: 0 0 24px;
+      font-size: 17px;
+      line-height: 1.65;
+      color: var(--ink);
+    }
+    .prose-block p:last-child { margin-bottom: 0; }
+    /* Drop cap on the first paragraph */
+    .article__body > .prose-block:first-child p:first-child::first-letter {
+      font-family: var(--font-display);
+      font-weight: 200;
+      font-size: 64px;
+      line-height: 0.95;
+      float: left;
+      margin: 4px 12px 0 0;
+      color: var(--ink);
+    }
+
+    .pullquote {
+      max-width: var(--container);
+      margin: 48px auto;
+      padding: 0 24px;
+      font-family: var(--font-display);
+      font-weight: 200;
+      font-size: clamp(28px, 4vw, 40px);
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      color: var(--ink);
+    }
+    .pullquote::before {
+      content: '';
+      display: block;
+      width: 48px;
+      border-top: 0.5px solid var(--ink);
+      margin-bottom: 24px;
+    }
+
+    .editorial-image {
+      max-width: var(--container);
+      margin: 48px auto;
+      padding: 0 24px;
+    }
+    .editorial-image img {
+      width: 100%;
+      aspect-ratio: 3 / 2;
+      object-fit: cover;
+      filter: saturate(0.92) contrast(0.98);
+    }
+    .editorial-image figcaption {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      color: var(--stone-2);
+      margin-top: 12px;
+    }
+
+    .article__footer {
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 24px 96px;
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+      border-top: 0.5px solid var(--mist);
+      padding-top: 32px;
+    }
+    .article__back-link,
+    .article__next-link {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--stone-1);
+      text-decoration: none;
+      transition: color 200ms var(--ease);
+    }
+    .article__back-link:hover,
+    .article__next-link:hover { color: var(--lagoon); }
+
+    /* ============================================================
+       Page intros — staggered fade & rise on hero only
+       ============================================================ */
+    @keyframes fadeRise {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .stagger > * {
+      opacity: 0;
+      animation: fadeRise 600ms var(--ease) forwards;
+    }
+    .stagger > *:nth-child(1) { animation-delay: 0ms; }
+    .stagger > *:nth-child(2) { animation-delay: 80ms; }
+    .stagger > *:nth-child(3) { animation-delay: 160ms; }
+    .stagger > *:nth-child(4) { animation-delay: 240ms; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .stagger > * { animation: none; opacity: 1; transform: none; }
+      *, *::before, *::after {
+        transition-duration: 1ms !important;
+        animation-duration: 1ms !important;
+      }
+    }
+
+    /* ============================================================
+       Responsive
+       ============================================================ */
+    @media (max-width: 960px) {
+      .archive__grid { gap: 56px 24px; }
+      .card,
+      .card--wide,
+      .card--narrow { grid-column: span 12; }
+      .card--wide .card__headline { font-size: 28px; }
+      .about__grid { grid-template-columns: 1fr; gap: 24px; }
+      .site-footer { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 600px) {
+      .site-nav { gap: 16px; }
+      .site-nav a:nth-child(-n+2) { display: none; }
+      .hero__inner,
+      .article__hero-inner { padding: 32px 20px 40px; }
+      .intro { padding-top: 64px; }
+      .rule { margin: 64px auto; }
+      .archive__head { flex-direction: column; gap: 8px; }
+      .site-footer { grid-template-columns: 1fr; padding-top: 32px; }
+      .article__body > .prose-block:first-child p:first-child::first-letter {
+        font-size: 52px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================
+       Site header
+       ============================================================ -->
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a href="#top" class="wordmark" aria-label="Travel Minimalism, home" data-home>
+        <span class="wordmark__one">Travel</span> <span class="wordmark__two">Minimalism</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#latest">Stories</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ============================================================
+       Archive / home view
+       ============================================================ -->
+  <main id="archiveView">
+
+    <!-- Hero / featured story -->
+    <section class="hero" id="top" aria-labelledby="heroTitle">
+      <img class="hero__img"
+           src="https://picsum.photos/seed/douro-river/1800/1000"
+           alt="" />
+      <div class="hero__protect" aria-hidden="true"></div>
+      <div class="hero__inner stagger">
+        <div class="hero__eyebrow">Issue 14 · Northern Portugal · March</div>
+        <h1 class="hero__title" id="heroTitle">A slow week in the Douro</h1>
+        <p class="hero__dek">I had been told the train hugged the river. It does, but the river is doing most of the work — by the second hour you stop reading and just watch.</p>
+        <a href="#" class="hero__cta" data-slug="douro">Read the story →</a>
+      </div>
+    </section>
+
+    <!-- Intro -->
+    <section class="intro">
+      <div class="intro__eyebrow w-eyebrow">Travel Minimalism · 2024–2026</div>
+      <p class="intro__copy">A small archive of the trips we have taken slowly. One place per week, one essay per place. Notes on how we got there, what we read on the way, and the meals we still think about.</p>
+    </section>
+
+    <hr class="rule" />
+
+    <!-- Archive grid -->
+    <section class="archive" id="latest">
+      <div class="archive__head">
+        <h2 class="w-h2">Latest stories</h2>
+        <span class="archive__count">№ 014 · 14 issues</span>
+      </div>
+      <div class="archive__grid" id="cardGrid"><!-- cards injected by JS --></div>
+    </section>
+
+    <hr class="rule" />
+
+    <!-- About -->
+    <section class="about" id="about">
+      <div class="about__grid">
+        <div class="w-eyebrow">About this journal</div>
+        <div class="about__copy">
+          <p>Travel Minimalism is a record of the trips we have taken slowly. We started it in 2024 after a week in Lisbon when we both noticed how little of the city we actually saw the first time.</p>
+          <p>We publish one essay per trip. No itineraries, no listicles, no affiliate links. If we mention a taverna, it is because we ate there twice. If we recommend a route, it is because we walked it.</p>
+          <p>You can read the latest issues above. To receive new issues by email, write to us at <a href="#contact">hello@travelminimalism.co</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer" id="contact">
+      <div class="footer__col">
+        <a href="#top" class="wordmark" style="font-size:18px;" data-home>
+          <span class="wordmark__one">Travel</span> <span class="wordmark__two">Minimalism</span>
+        </a>
+        <p class="footer__brand-line">Notes from the road. A quiet record of one trip at a time.</p>
+      </div>
+      <div class="footer__col">
+        <h4>Read</h4>
+        <ul>
+          <li><a href="#latest">Latest stories</a></li>
+          <li><a href="#latest">Archive</a></li>
+          <li><a href="#latest">Tags</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4>Journal</h4>
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#about">Colophon</a></li>
+          <li><a href="#contact">RSS feed</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4>Elsewhere</h4>
+        <ul>
+          <li><a href="mailto:hello@travelminimalism.co">hello@travelminimalism.co</a></li>
+          <li><a href="#contact">Instagram</a></li>
+          <li><a href="#contact">Substack</a></li>
+        </ul>
+      </div>
+      <div class="footer__colophon">
+        <span>© 2026 Travel Minimalism · Set in Outfit and Mulish</span>
+        <span>№ 014</span>
+      </div>
+    </footer>
+  </main>
+
+  <!-- ============================================================
+       Article view (rendered by JS)
+       ============================================================ -->
+  <article id="articleView" hidden></article>
+
+  <!-- ============================================================
+       Data + behaviour
+       ============================================================ -->
+  <script>
+    /* ----------------------------------------------------------
+       Story data — drop new trips in here
+       ---------------------------------------------------------- */
+    const stories = [
+      {
+        slug: 'douro',
+        eyebrow: 'Issue 14 · Northern Portugal · March',
+        location: 'Douro Valley',
+        date: 'March 2026',
+        readTime: '12 min read',
+        coords: '41.1496° N, 7.7470° W',
+        headline: 'A slow week in the Douro',
+        dek: 'I had been told the train hugged the river. It does, but the river is doing most of the work — by the second hour you stop reading and just watch.',
+        hero: 'https://picsum.photos/seed/douro-river/1800/1000',
+        cardImg: 'https://picsum.photos/seed/douro-river/1200/800',
+        tags: ['rail', 'wine', 'long walk'],
+        body: [
+          { type: 'p', text: 'We left Porto in the morning, on the 8:14 to Régua. The train is old and small and very slow on purpose. It runs along the right bank of the Douro for most of its length, which means you spend the first hour with the river on the wrong side, and then you cross at Caíde and it switches.' },
+          { type: 'p', text: 'I had a book and a coffee from the kiosk at São Bento and I read maybe four pages. By Aregos the windows were open and a man two rows ahead had started peeling an orange. The smell carried.' },
+          { type: 'pullquote', text: 'Three days is too short. Five days is too short. Go for a week and pretend it is two.' },
+          { type: 'p', text: 'We stayed at a quinta above Pinhão for four nights. The owner, Lúcia, drove us up from the station in a small van that smelled of dog. The road climbs in tight switchbacks and at every corner there is a vineyard you would like to walk through and a stone wall you would like to sit on.' },
+          { type: 'image', src: 'https://picsum.photos/seed/douro-vines/1400/900', caption: '41.1832° N, 7.5439° W · Pinhão · 17:48' },
+          { type: 'p', text: 'Mornings were the same every day. Coffee on the terrace. A long walk down to the river through terraces that have been planted since the 18th century. A late lunch back at the quinta — there is a kitchen and Lúcia’s sister cooks if you ask the night before. Afternoons were for reading.' },
+          { type: 'p', text: 'On the fourth day we took the boat to Tua. The boat is also old and slow and the river bends so sharply at one point that you can see the back of your own wake against the rocks. We had bread and cheese and a half bottle of white from a quinta we had walked past two days earlier.' },
+          { type: 'p', text: 'I am writing this on the way back. The man with the orange is gone. The river is still doing most of the work.' }
+        ]
+      },
+      {
+        slug: 'kyoto',
+        eyebrow: 'Issue 13 · Kyōto · November',
+        location: 'Kyōto (京都)',
+        date: 'November 2025',
+        readTime: '9 min read',
+        coords: '35.0116° N, 135.7681° E',
+        headline: 'The temples close at four',
+        dek: 'A week of arriving early, leaving early, and eating later than expected.',
+        hero: 'https://picsum.photos/seed/kyoto-autumn/1800/1000',
+        cardImg: 'https://picsum.photos/seed/kyoto-autumn/1200/800',
+        tags: ['temples', 'autumn', 'walking'],
+        body: [
+          { type: 'p', text: 'In Kyōto in November the days are short and the leaves are doing the thing the postcards promised. We learned, slowly, that the temples close at four and that the best ones are full by ten. So we got up at six.' },
+          { type: 'p', text: 'The first morning we walked from our ryokan in Higashiyama to Kiyomizu-dera in the dark. The lanterns were still on. There was a man sweeping the steps with a broom that looked older than the gate. We stayed for an hour and saw maybe six other people.' },
+          { type: 'pullquote', text: 'You can read about a place for years. The first quiet morning you walk in, the reading falls off you.' },
+          { type: 'p', text: 'Lunches were the small thing we got most right. Soba at a counter with no English and a cat on a stool, twice. A tofu restaurant that took an hour to walk to and was worth the hour. A bakery near the Kamo river that sold one kind of bread and closed at noon.' },
+          { type: 'image', src: 'https://picsum.photos/seed/kyoto-lantern/1400/900', caption: '35.0116° N, 135.7681° E · Higashiyama · 06:42' },
+          { type: 'p', text: 'We walked the Philosopher’s Path twice. Once in the morning when nobody was on it, and once at four when everybody was. The morning was better. The afternoon was warmer.' },
+          { type: 'p', text: 'On the last evening we sat in a small bar in Pontochō and the bartender asked where we had been. We said the temples. He said: yes, but where else. We said the bakery, the tofu place, the soba counter with the cat. He nodded and poured another.' }
+        ]
+      },
+      {
+        slug: 'faroe',
+        eyebrow: 'Issue 12 · Føroyar · October',
+        location: 'Faroe Islands',
+        date: 'October 2025',
+        readTime: '11 min read',
+        coords: '62.0079° N, 6.7906° W',
+        headline: 'The wind, then nothing',
+        dek: 'Eighteen islands, two cars, a lot of time spent watching weather move sideways.',
+        hero: 'https://picsum.photos/seed/faroe-cliffs/1800/1000',
+        cardImg: 'https://picsum.photos/seed/faroe-cliffs/1200/800',
+        tags: ['islands', 'wind', 'cliffs'],
+        body: [
+          { type: 'p', text: 'The Faroe Islands are small in the way that mountains are small from a plane. You think you have seen a place and then you turn a corner and there is another fjord doing its own thing.' },
+          { type: 'p', text: 'We rented a car in Tórshavn. The man at the rental desk told us, very slowly, that the wind was the wind and not to be afraid of it but to respect it. He was correct.' },
+          { type: 'pullquote', text: 'There is a kind of weather here that comes from the side and then disappears. You learn to wait it out without complaint.' },
+          { type: 'p', text: 'We drove out to Gásadalur on the second day. The road goes through a tunnel under a mountain and then there is a single house and a waterfall that falls straight into the sea. We stood there for an hour. Two sheep watched us. Nobody spoke.' },
+          { type: 'image', src: 'https://picsum.photos/seed/faroe-fjord/1400/900', caption: '62.1051° N, 7.2669° W · Gásadalur · 14:11' },
+          { type: 'p', text: 'The food was better than anyone had warned us. A small place in Klaksvík did a fish soup we still talk about. The grocery store in Sørvágur had a bread that was better than any bread we ate the rest of the trip.' },
+          { type: 'p', text: 'On the last morning the wind dropped completely. The fjord was a mirror. We took the ferry to Mykines and it was the calmest crossing of the year, the captain said.' }
+        ]
+      },
+      {
+        slug: 'lisbon',
+        eyebrow: 'Issue 11 · Lisboa · May',
+        location: 'Lisbon',
+        date: 'May 2025',
+        readTime: '8 min read',
+        coords: '38.7223° N, 9.1393° W',
+        headline: 'Five days off the 28',
+        dek: 'We had one tram ride and then walked everywhere else.',
+        hero: 'https://picsum.photos/seed/lisbon-tile/1800/1000',
+        cardImg: 'https://picsum.photos/seed/lisbon-tile/1200/800',
+        tags: ['city walk', 'tiles', 'pastéis'],
+        body: [
+          { type: 'p', text: 'Everyone who has been to Lisbon will tell you about the 28. We took it once, on the first afternoon, from Martim Moniz up through Graça. It was packed and beautiful. Then we put the map away and walked.' },
+          { type: 'pullquote', text: 'A tiled wall in late afternoon light is reason enough to be late for dinner.' },
+          { type: 'p', text: 'We stayed in a small flat in Alfama with a window that opened onto a courtyard. In the mornings a woman across the way hung washing in the same order every day. We started waiting for it.' },
+          { type: 'image', src: 'https://picsum.photos/seed/lisbon-alfama/1400/900', caption: '38.7139° N, 9.1334° W · Alfama · 09:02' },
+          { type: 'p', text: 'Pastéis de nata: yes, from the bakery on Rua da Madalena, eaten standing up. Tinned fish: yes, from a shop near Cais do Sodré, eaten in the park. Ginja: only once, on a hot evening, and we were not sure about it.' },
+          { type: 'p', text: 'On the fourth day we walked from Alfama to Belém along the river. It is a long walk and it is mostly flat. We stopped twice. At the end there was a bakery with a queue, and we got in it.' }
+        ]
+      },
+      {
+        slug: 'hokkaido',
+        eyebrow: 'Issue 10 · Hokkaidō · February',
+        location: 'Hokkaidō (北海道)',
+        date: 'February 2025',
+        readTime: '10 min read',
+        coords: '43.0642° N, 141.3469° E',
+        headline: 'The quiet snow',
+        dek: 'A small wooden train, a hot spring, and a kind of cold I had never met.',
+        hero: 'https://picsum.photos/seed/hokkaido-snow/1800/1000',
+        cardImg: 'https://picsum.photos/seed/hokkaido-snow/1200/800',
+        tags: ['snow', 'train', 'onsen'],
+        body: [
+          { type: 'p', text: 'In February in Hokkaidō the snow does not so much fall as accumulate, quietly, between the time you go indoors and the time you come back out. The streets in Otaru were a foot deeper at dinner than they had been at lunch and nobody on the street was surprised.' },
+          { type: 'p', text: 'We took a small wooden train from Asahikawa up into the hills. There were six of us in the carriage. The driver had a thermos and a paperback. The windows fogged from the inside and we kept wiping them with our sleeves.' },
+          { type: 'pullquote', text: 'The cold here is not unkind. It just does not negotiate.' },
+          { type: 'p', text: 'The onsen we had booked was fed by a spring that came out of the rock at forty-two degrees and steamed in the open air. We sat in it for an hour at dusk while it snowed steadily on our heads.' },
+          { type: 'image', src: 'https://picsum.photos/seed/hokkaido-forest/1400/900', caption: '43.0642° N, 141.3469° E · Otaru · 16:58' },
+          { type: 'p', text: 'Dinner was a long walk in the dark to a small place with five seats at a counter. The chef cooked everything in front of us. He did not speak English and we did not speak Japanese and we had a wonderful evening.' },
+          { type: 'p', text: 'On the train back to Sapporo the snow had stopped. The fields were lit by a low sun. We did not say much.' }
+        ]
+      }
+    ];
+
+    /* ----------------------------------------------------------
+       Render the archive grid (skipping the featured story)
+       ---------------------------------------------------------- */
+    const cardGrid = document.getElementById('cardGrid');
+    const FEATURED_SLUG = 'douro';
+    const archiveStories = stories.filter(s => s.slug !== FEATURED_SLUG);
+
+    archiveStories.forEach((story, i) => {
+      // Asymmetric editorial spans: wide, narrow, then a 6/6 rhythm
+      let span = 'card';
+      if (i === 0) span = 'card--wide';
+      else if (i === 1) span = 'card--narrow';
+
+      const btn = document.createElement('button');
+      btn.className = `card ${span}`;
+      btn.type = 'button';
+      btn.setAttribute('data-slug', story.slug);
+      btn.innerHTML = `
+        <div class="card__media">
+          <img src="${story.cardImg}" alt="" loading="lazy" />
+        </div>
+        <div class="card__eyebrow w-eyebrow">${story.eyebrow}</div>
+        <h3 class="card__headline">${story.headline}<span class="arrow" aria-hidden="true"> ↗</span></h3>
+        <p class="card__dek">${story.dek}</p>
+        <div class="card__tags">
+          ${story.tags.map(t => `<span class="tag">#${t}</span>`).join('')}
+        </div>
+      `;
+      cardGrid.appendChild(btn);
+    });
+
+    /* ----------------------------------------------------------
+       View routing — archive ↔ article
+       ---------------------------------------------------------- */
+    const archiveView = document.getElementById('archiveView');
+    const articleView = document.getElementById('articleView');
+
+    function renderBlock(block) {
+      switch (block.type) {
+        case 'p':
+          return `<div class="prose-block"><p>${block.text}</p></div>`;
+        case 'pullquote':
+          return `<blockquote class="pullquote">“${block.text}”</blockquote>`;
+        case 'image':
+          return `<figure class="editorial-image"><img src="${block.src}" alt="" loading="lazy" /><figcaption>${block.caption}</figcaption></figure>`;
+        default:
+          return '';
+      }
+    }
+
+    function showArticle(slug) {
+      const s = stories.find(x => x.slug === slug);
+      if (!s) return;
+
+      // Determine "next" story for the bottom nav
+      const idx = stories.findIndex(x => x.slug === slug);
+      const next = stories[(idx + 1) % stories.length];
+
+      articleView.innerHTML = `
+        <section class="article__hero">
+          <img src="${s.hero}" alt="" />
+          <div class="article__hero-protect" aria-hidden="true"></div>
+          <div class="article__hero-inner stagger">
+            <div class="article__hero-eyebrow">${s.eyebrow}</div>
+            <h1 class="article__hero-title">${s.headline}</h1>
+          </div>
+        </section>
+
+        <div class="article__meta">
+          <span>${s.location}</span>
+          <span>${s.coords}</span>
+          <span>${s.readTime}</span>
+          <span>${s.date}</span>
+        </div>
+
+        <div class="article__body">
+          ${s.body.map(renderBlock).join('')}
+        </div>
+
+        <div class="article__footer">
+          <a href="#" class="article__back-link" data-home>← All stories</a>
+          <a href="#" class="article__next-link" data-slug="${next.slug}">Next: ${next.headline} →</a>
+        </div>
+      `;
+
+      document.body.classList.add('is-article');
+      archiveView.hidden = true;
+      articleView.hidden = false;
+      window.scrollTo({ top: 0, behavior: 'auto' });
+      history.pushState({ slug }, '', `#story=${slug}`);
+      document.title = `${s.headline} · Travel Minimalism`;
+    }
+
+    function showArchive() {
+      document.body.classList.remove('is-article');
+      articleView.hidden = true;
+      archiveView.hidden = false;
+      history.pushState({}, '', '#');
+      document.title = 'Travel Minimalism — Notes from the road';
+    }
+
+    /* ----------------------------------------------------------
+       Click handling — delegated
+       ---------------------------------------------------------- */
+    document.addEventListener('click', (e) => {
+      const slugEl = e.target.closest('[data-slug]');
+      const homeEl = e.target.closest('[data-home]');
+
+      if (slugEl) {
+        e.preventDefault();
+        showArticle(slugEl.getAttribute('data-slug'));
+        return;
+      }
+      if (homeEl) {
+        e.preventDefault();
+        showArchive();
+        return;
+      }
+    });
+
+    /* ----------------------------------------------------------
+       Browser back/forward + initial deep link
+       ---------------------------------------------------------- */
+    window.addEventListener('popstate', () => {
+      const m = location.hash.match(/^#story=(.+)$/);
+      if (m) {
+        const s = stories.find(x => x.slug === m[1]);
+        if (s) {
+          // Re-render without pushing history again
+          showArticle(s.slug);
+          history.replaceState({ slug: s.slug }, '', `#story=${s.slug}`);
+        }
+      } else {
+        showArchive();
+        history.replaceState({}, '', '#');
+      }
+    });
+
+    // Deep link on first load
+    (function initialRoute() {
+      const m = location.hash.match(/^#story=(.+)$/);
+      if (m && stories.some(x => x.slug === m[1])) {
+        showArticle(m[1]);
+      }
+    })();
+  </script>
+
+</body>
+</html>
